@@ -1,0 +1,31 @@
+---
+title: "Weekly log: 2026-12-16"
+description: "A summary of the week: synthesized sound effects for my browser aim trainer, and what it took to make a combo sound musical instead of annoying."
+pubDate: 2026-12-16
+tags: ["weekly-log"]
+draft: false
+---
+
+## The week in short
+
+A quiet week with one focus. All of my work went into aim-warmup, a small browser aim trainer I started earlier this month with a 3D room, CS2 and Valorant sensitivity matching, and drills for flicks, tracking, headshots, reaction time and movement. This week it got sound.
+
+## Sound without audio files
+
+Every effect in the game is now generated on the fly with the Web Audio API. There are no audio files to load. Each sound is either an oscillator or a short burst of noise shaped by a quick envelope. That keeps latency low, which matters in a game where the whole point is the feedback right after a click. Shots, hits, misses, headshots, body shots, countdown beeps and an end-of-round arpeggio all come from the same small module.
+
+The browser only allows audio after a user gesture, so the audio context is created in the click that starts the game rather than at page load. Settings are stored between sessions and pass through a normalization step first, so a missing or corrupted value falls back to the default instead of breaking the game. Volume, mute and per-sound toggles live in the menu.
+
+## Making the combo sound good
+
+The first version raised the pitch of the hit sound a little with each consecutive hit. In practice it sounded like a siren: a steady climb that got shrill fast and then stuck on one note. I made two changes. The combo now steps through a pentatonic scale, so a streak plays like a melody. Once it reaches the top, it alternates among the highest notes and never repeats the previous one. Every ten consecutive hits a chord plays as a milestone, and I tuned that chord to the same key as the scale so it lands as a resolution instead of a clash.
+
+The headshot sound also changed. It started as a higher, sharper version of a normal hit, which felt like punishment rather than reward. It is now a lower, softer bell. The lesson: in game audio, "more important" doesn't have to mean "louder or higher". A different timbre carries the meaning better.
+
+## Tests for the parts that can be tested
+
+Sound itself is hard to test automatically, but the logic around it isn't. The audio module exposes the pure pieces separately: settings normalization, the combo note sequence, semitone-to-frequency conversion, and a quadratic volume curve that feels more natural than a linear slider. A small test script checks them. It verifies that values are clamped, that the scale only ever climbs, and that the top of the combo never repeats a note and eventually uses every high note. The game also keeps a short log of recently played sound names, so end-to-end checks can confirm the right sound fired without listening to anything.
+
+## Next
+
+Play more rounds with sound on and adjust the mix by ear, especially how the hit, combo and countdown sounds layer during the busier drills.
