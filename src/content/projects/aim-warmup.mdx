@@ -1,0 +1,40 @@
+---
+title: "Aim Warm-up"
+description: "A 3D browser game for warming up your aim before playing Counter-Strike 2 or Valorant, with matched sensitivity, imported crosshairs and progress tracking."
+pubDate: 2026-12-03
+technologies: ["JavaScript", "Three.js", "Web Audio API", "Pointer Lock API", "GitHub Pages"]
+repoUrl: "https://github.com/felipe-mizidorio/aim-warmup"
+liveUrl: "https://felipe-mizidorio.github.io/aim-warmup/"
+---
+
+## About the project
+
+Aim Warm-up is a short aim-training routine that runs entirely in the browser. You pick your game, type in the same sensitivity you use there, and the camera turns exactly as it does in-game: same degrees per mouse count and same vertical field of view. Warming up here carries straight over to the real match.
+
+### Training modes
+
+Each mode lasts 60 seconds:
+
+- **Flicks:** three targets on the wall; hit them as fast as possible.
+- **Tracking:** a target that changes direction like an enemy strafing; scores the time your crosshair stays on it.
+- **Headshot:** figures appear near the crosshair at head height; only headshots count.
+- **Reaction:** wait for the target to appear and shoot; firing too early counts as a miss.
+- **Full warm-up:** all four modes in sequence, about five minutes in total.
+
+### Details that match the real games
+
+- **Crosshair import:** paste your CS2 or Valorant crosshair share code and the game draws the same crosshair, scaled the way each game scales it.
+- **Raw mouse input:** the game requests unadjusted mouse movement from the browser, so OS pointer acceleration does not get in the way.
+- **Synthesized sound:** every effect is generated on the fly with the Web Audio API, with no audio files and low latency. Consecutive hits climb a pentatonic scale, and every ten in a row plays a chord.
+- **Progress tracking:** each session is saved locally in the browser and nothing is sent anywhere. A progress screen shows per-mode charts, personal bests and recent averages, using metrics that don't depend on session length.
+
+### Stack used
+
+The project is deliberately dependency-light, with no build step:
+
+- **Three.js** for the 3D room and targets
+- **Pointer Lock API** with unadjusted movement for raw mouse input
+- **Web Audio API** for all sound effects
+- **localStorage** for session history and settings
+- **Node.js** test scripts for the sensitivity math, stats and crosshair decoding
+- **GitHub Pages** for hosting
