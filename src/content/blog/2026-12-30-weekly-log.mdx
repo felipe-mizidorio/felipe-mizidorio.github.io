@@ -1,0 +1,33 @@
+---
+title: "Weekly log: Guardrails for Aim Warm-up"
+description: "A summary of the week: Rainbow Six Siege support for my browser aim trainer, a safer path from code to release, and a public test version that leaves players' progress alone."
+pubDate: 2026-12-30
+tags: ["weekly-log"]
+draft: false
+---
+
+## The week in short
+
+Another week with a single project. Everything went into aim-warmup, my browser aim trainer. It gained a third game, but most of the work was around the code: a proper branch flow, automated checks, and a test version I can play before anything goes live.
+
+## A third game: Rainbow Six Siege
+
+The trainer turns the camera exactly as the real game does, so adding a game means finding how many degrees it rotates per mouse count. For Siege that is 0.0001 radians per count, multiplied by the horizontal sensitivity, assuming the default multiplier in the game's config file. I checked the conversions against independent sensitivity calculators and turned those values into tests.
+
+Field of view needed more thought. In the trainer, Counter-Strike 2 and Valorant each have a fixed value, but in Siege the player chooses it. The menu now shows a field of view option only when Siege is selected, and limits it to the 60 to 90 range the game allows.
+
+## Quality gates
+
+The project had grown past the point where merging every change straight into the live version felt safe. Work now lands on a develop branch first, and only develop can be merged into main. Every pull request runs linting, formatting, unit tests and browser tests that play each mode in Chromium and fail on any console error.
+
+I also moved the code, comments and tests to English, while the text players see stays in Portuguese. That sounds cosmetic, but the difficulty level names were also stored in players' browsers. Renaming them carelessly would have disconnected people from their saved progress, so the game still reads the old names, and a browser test covers that case. The lesson: once a value is saved on someone else's machine, it is no longer just an internal name.
+
+## A test version on the same site
+
+I wanted a link to try the develop branch without touching the live game. Each GitHub Pages deploy replaces the whole site, so the workflow always publishes both versions together: main at the root and develop in a subfolder.
+
+The catch was storage. Browsers share local storage across a whole site, not per folder, so a test session would have been written into my real history. The test version now uses its own key prefix, while the live version keeps the keys players already have.
+
+## Next
+
+Play some rounds with Siege settings in the test version, then release it to the live game.
